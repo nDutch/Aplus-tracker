@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A+ Core 1 — 7-Week Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e1a;--bg2:#0e1426;--panel:#121a30;--panel2:#16203a;
+    --ink:#dde6f5;--muted:#8a97b8;--dim:#5d6b8a;--line:#21304f;
+    --cyan:#38e1ff;--magenta:#ff4fd8;--amber:#ffcc66;--green:#5df2a0;
+    --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --body:"Sora",system-ui,-apple-system,Segoe UI,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(255,79,216,.10), transparent 60%),
+      radial-gradient(1000px 500px at 0% 0%, rgba(56,225,255,.10), transparent 55%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    color:var(--ink);font-family:var(--body);line-height:1.65;background-attachment:fixed;min-height:100vh;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:32px 20px 80px;}
+  header.hero{border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px;
+    background:linear-gradient(180deg,rgba(56,225,255,.05),rgba(255,79,216,.04)),var(--panel);
+    box-shadow:0 0 0 1px rgba(56,225,255,.05),0 20px 60px -30px rgba(0,0,0,.8);position:relative;overflow:hidden;}
+  header.hero::before{content:"";position:absolute;inset:0;
+    background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,.012) 3px);pointer-events:none;}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--cyan);margin:0 0 6px;}
+  h1{font-family:var(--mono);font-weight:800;font-size:clamp(26px,5vw,40px);margin:0;line-height:1.05;letter-spacing:-.01em;}
+  h1 .v{color:var(--magenta);}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  .chip{font-family:var(--mono);font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:rgba(0,0,0,.2);}
+  .chip b{color:var(--ink);font-weight:500;}
+  .datebox{margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;color:var(--amber);
+    border:1px dashed rgba(255,204,102,.4);border-radius:10px;padding:10px 14px;background:rgba(255,204,102,.05);}
+  .progress-card{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel2);}
+  .progress-top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:12px;color:var(--muted);}
+  .progress-top b{color:var(--cyan);font-size:20px;font-weight:800;}
+  .bar{height:10px;border-radius:999px;background:#0a1224;margin-top:10px;overflow:hidden;border:1px solid var(--line);}
+  .bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--magenta));transition:width .5s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 12px rgba(56,225,255,.5);}
+  .controls{display:flex;gap:10px;margin:22px 0 8px;flex-wrap:wrap;}
+  button.ctl{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;transition:.15s;}
+  button.ctl:hover{color:var(--ink);border-color:var(--cyan);box-shadow:0 0 0 1px rgba(56,225,255,.2);}
+  button.ctl.danger:hover{border-color:var(--magenta);color:var(--magenta);box-shadow:0 0 0 1px rgba(255,79,216,.2);}
+  .note{border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:0 12px 12px 0;background:var(--panel);padding:18px 20px;margin:22px 0;}
+  .note h3{font-family:var(--mono);margin:0 0 8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);}
+  .note ol{margin:10px 0 0;padding-left:20px;}
+  .note li{margin:8px 0;}
+  .note strong{color:#fff;}
+  .note a{color:var(--cyan);}
+  .week{border:1px solid var(--line);border-radius:14px;margin:14px 0;background:var(--panel);overflow:hidden;transition:.2s;}
+  .week.open{border-color:rgba(56,225,255,.4);box-shadow:0 0 0 1px rgba(56,225,255,.08),0 18px 50px -30px rgba(56,225,255,.4);}
+  .week-head{display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;user-select:none;}
+  .wnum{font-family:var(--mono);font-weight:800;font-size:13px;color:var(--bg);background:var(--cyan);border-radius:7px;min-width:34px;height:34px;display:grid;place-items:center;flex-shrink:0;}
+  .week.cap .wnum{background:var(--amber);}
+  .week.final .wnum{background:var(--magenta);}
+  .week-titles{flex:1;min-width:0;}
+  .week-titles .wt{font-family:var(--mono);font-weight:700;font-size:15px;color:var(--ink);}
+  .week-titles .ws{font-size:12.5px;color:var(--muted);}
+  .wcount{font-family:var(--mono);font-size:11px;color:var(--muted);background:#0a1224;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap;}
+  .wcount.done{color:var(--green);border-color:rgba(93,242,160,.4);}
+  .chev{color:var(--muted);transition:transform .25s;font-size:13px;}
+  .week.open .chev{transform:rotate(90deg);color:var(--cyan);}
+  .week-body{display:none;padding:0 18px 18px;}
+  .week.open .week-body{display:block;animation:fade .3s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
+  .sess{border-top:1px solid var(--line);padding:16px 0 4px;}
+  .sess:first-child{border-top:none;}
+  .sess-head{display:flex;align-items:flex-start;gap:12px;}
+  .sess-head label{display:flex;align-items:flex-start;gap:12px;cursor:pointer;flex:1;}
+  input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex-shrink:0;margin-top:2px;border:2px solid var(--line);border-radius:6px;background:#0a1224;cursor:pointer;position:relative;transition:.15s;}
+  input[type=checkbox]:hover{border-color:var(--cyan);}
+  input[type=checkbox]:checked{background:linear-gradient(135deg,var(--cyan),var(--magenta));border-color:transparent;}
+  input[type=checkbox]:checked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:var(--bg);font-weight:800;font-size:14px;font-family:var(--mono);}
+  .sess-title{font-family:var(--mono);font-weight:700;font-size:14.5px;color:var(--ink);transition:.2s;}
+  input:checked ~ .sess-title{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--dim);}
+  .sess-body{padding:8px 0 6px 34px;font-size:14.5px;}
+  .sess-body p{margin:8px 0;}
+  .lbl{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:1px 7px;border-radius:5px;margin-right:7px;vertical-align:1px;}
+  .lbl.watch{color:var(--magenta);background:rgba(255,79,216,.12);}
+  .lbl.learn{color:var(--cyan);background:rgba(56,225,255,.12);}
+  .lbl.do{color:var(--amber);background:rgba(255,204,102,.12);}
+  .lbl.prove{color:var(--green);background:rgba(93,242,160,.12);}
+  p.watch{line-height:2.1;border-bottom:1px dashed var(--line);padding-bottom:10px;}
+  p.watch a{color:var(--magenta);text-decoration:none;border-bottom:1px solid rgba(255,79,216,.3);white-space:nowrap;}
+  p.watch a:hover{color:#fff;border-color:var(--magenta);}
+  p.watch .rt{color:var(--dim);font-family:var(--mono);font-size:.82em;}
+  p.watch .sep{color:var(--dim);}
+  code{font-family:var(--mono);font-size:.88em;background:#0a1224;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--cyan);}
+  .milestone{margin-top:12px;display:flex;align-items:flex-start;gap:12px;border:1px solid rgba(255,204,102,.35);background:rgba(255,204,102,.06);border-radius:10px;padding:12px 14px;}
+  .milestone .sess-title{color:var(--amber);}
+  .milestone input:checked ~ .sess-title{color:var(--muted);}
+  .gate{margin-top:30px;border:1px solid rgba(93,242,160,.4);border-radius:14px;background:linear-gradient(180deg,rgba(93,242,160,.05),transparent),var(--panel);padding:22px 22px 10px;}
+  .gate h2{font-family:var(--mono);font-size:16px;letter-spacing:.04em;color:var(--green);margin:0 0 4px;}
+  .gate p{color:var(--muted);font-size:13.5px;margin:0 0 14px;}
+  .gate .sess-head{padding:9px 0;border-top:1px dashed var(--line);}
+  .gate .sess-head:first-of-type{border-top:none;}
+  footer{margin-top:34px;text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--dim);line-height:1.8;}
+  footer .save{color:var(--muted);}
+  footer a{color:var(--dim);}
+  ::selection{background:rgba(255,79,216,.3);}
+  /* notes */
+  .sess-notes{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);}
+  .notes-toggle{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);background:none;border:none;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:6px;text-transform:uppercase;}
+  .notes-toggle:hover{color:var(--cyan);}
+  .notes-toggle.has-notes{color:var(--green);}
+  .notes-toggle .icon{font-size:13px;line-height:1;}
+  .notes-textarea{display:none;width:100%;min-height:80px;margin-top:10px;padding:10px 12px;background:#0a1224;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-family:var(--body);font-size:13.5px;line-height:1.55;resize:vertical;transition:border-color .15s;}
+  .notes-textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 1px rgba(56,225,255,.15);}
+  .notes-textarea::placeholder{color:var(--dim);}
+  .notes-open .notes-textarea{display:block;}
+  .notes-save-hint{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--dim);margin-top:6px;text-transform:uppercase;height:12px;transition:.15s;opacity:0;}
+  .notes-save-hint.show{opacity:1;color:var(--green);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">CompTIA Certification · Study Plan</p>
+    <h1>A+ Core 1 <span class="v">220-1201</span></h1>
+    <div class="facts">
+      <span class="chip">⏱ <b>90 min</b></span>
+      <span class="chip">📝 <b>90 questions</b> · MC + PBQ</span>
+      <span class="chip">🎯 pass <b>675</b>/900</span>
+      <span class="chip">▶ videos by <b>Professor Messer</b> (free)</span>
+    </div>
+    <div class="datebox">
+      <span>EXAM DATE:</span>
+      <span id="examDate" contenteditable="true" spellcheck="false" style="outline:none;border-bottom:1px solid rgba(255,204,102,.5);min-width:160px;display:inline-block;">▸ click to set (book the wk of Jul 20)</span>
+    </div>
+    <div class="progress-card">
+      <div class="progress-top"><span>OVERALL PROGRESS</span><span><b id="pct">0</b>% · <span id="frac">0/0</span></span></div>
+      <div class="bar"><i id="barFill"></i></div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <button class="ctl" onclick="toggleAll(true)">⊕ Expand all</button>
+    <button class="ctl" onclick="toggleAll(false)">⊖ Collapse all</button>
+    <button class="ctl" onclick="jumpCurrent()">▸ Jump to current week</button>
+    <button class="ctl" onclick="exportNotes()">⇩ Export notes</button>
+    <button class="ctl danger" onclick="resetAll()">↺ Reset progress</button>
+  </div>
+
+  <div class="note">
+    <h3>// How to use this</h3>
+    <p style="margin-top:0;color:var(--muted)">You hop around and forget things. This makes that impossible. Each session is a fixed sequence — <strong>Watch → Learn → Do → Prove it</strong>:</p>
+    <ol>
+      <li><strong>Watch</strong> the linked Professor Messer lesson(s) for that session. The links are right there — no hunting his channel. Each opens the video directly on YouTube (so your YouTube Premium applies). This is your <em>learning material</em>.</li>
+      <li><strong>Learn</strong> lists exactly what to take away from the video so you know what you're watching for.</li>
+      <li><strong>Do</strong> the hands-on task on your own machines — that's how it sticks.</li>
+      <li><strong>Prove it:</strong> answer the questions <em>without looking</em>. Can't? Not done.</li>
+    </ol>
+    <p style="color:var(--muted)"><strong>Two hard rules:</strong> (1) only touch the current week — no jumping ahead; (2) start every session with a 2-min cold recall of the last session's "Prove it." That recall is what fixes forgetting.</p>
+    <p style="color:var(--muted);margin-bottom:0"><strong>Optional first watch:</strong> <a href="https://www.youtube.com/watch?v=AIfIA7hEgrw" target="_blank" rel="noopener">How to Pass Your A+ Exams (15:22)</a>. Want to follow along on paper? His <a href="https://www.professormesser.com/220-1201-success-bundle/" target="_blank" rel="noopener">57-page Course Notes PDF</a> and practice exams are the paid companion (optional). Cadence: ~4 sessions/week, ~40 min.</p>
+  </div>
+
+  <div id="course"></div>
+
+  <div class="gate" id="gate">
+    <h2>⬢ Readiness Gate</h2>
+    <p>You're ready to sit Core 1 when every box below is checked. If not, you'll know <em>exactly</em> what's left — the opposite of where you started.</p>
+  </div>
+
+  <footer>
+    <span class="save" id="saveState">progress saves automatically in this browser</span><br>
+    Built for Nick · A+ Core 1 (220-1201) · videos © <a href="https://www.professormesser.com/" target="_blank" rel="noopener">Professor Messer</a>, free to watch
+  </footer>
+
+</div>
+
+<script>
+/* video link helper */
+const PM='https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/';
+const PM2='https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/';
+/* slug -> YouTube video ID (so links open on YouTube; use your YouTube Premium) */
+const YT={
+"peripheral-cables-220-1201":"JGuVE-3CvT4","video-cables-220-1201":"FK1b4stA2hk","storage-cables-220-1201":"YM4pig2XYCo",
+"copper-connectors-220-1201":"VO8C3lrWlVU","optical-fiber-220-1201":"poQdq2APqic","fiber-connectors-220-1201":"Qxbp-c23cYY",
+"network-cables-220-1201":"29X5Ho3m2KU","568a-and-568b-colors-220-1201":"1w42VC2_JYo","adapters-and-converters-220-1201":"3GkSvmeuhe8",
+"an-overview-of-memory-220-1201":"JylKt1N6o0I","memory-technologies-220-1201":"HU-qsVtpnM0","storage-devices-220-1201":"UfLNl8-c9VM",
+"raid-220-1201":"5E16qftlfRY","motherboard-form-factors-220-1201":"dbxM_LFMXpw","motherboard-expansion-slots-220-1201":"QvPX1XJwJH8",
+"motherboard-connections-220-1201":"UjJwjjwa6Q0","motherboard-compatibility-220-1201":"O5wA53NYv1M","the-bios-220-1201":"TgUxAM8rjyg",
+"bios-settings-220-1201":"QfJkU0vD3gg","hsm-and-tpm-220-1201":"qLSV_lpM_Mk","cpu-features-220-1201":"4RPVQQd2sOM",
+"expansion-cards-220-1201":"KtipbKR8rqo","computer-power-220-1201":"gK0SYCnWoIM","cooling-220-1201":"qC306MGytR8",
+"multifunction-devices-220-1201":"ctAOL7WyEUY","laser-printer-maintenance-220-1201":"hp2DfL6KxwA","inkjet-printers-220-1201":"qIIiTWNnWuQ",
+"inkjet-printer-maintenance-220-1201":"yRjKpaQQw1k","thermal-printers-220-1201":"izk4zbSkUTg","thermal-printer-maintenance-220-1201":"emKON9CAjks",
+"impact-printers-220-1201":"wkSlTGmPlWU","impact-printer-maintenance-220-1201":"KCLqKxFsEOM","introduction-to-ip-220-1201":"RRFjKXxYJdM",
+"common-ports-220-1201":"_qGlbfZ44hg","ipv4-and-ipv6-220-1201":"yubEz-ZEVwY","assigning-ip-addresses-220-1201":"nU5ko6cQWmc",
+"dns-configuration-220-1201":"lAHqO9sDVy4","dhcp-220-1201":"HwUqCZFx6wk","network-devices-220-1201":"0hd6_bx0ydo",
+"network-services-220-1201":"Z-9mkqi2ELI","vlans-and-vpns-220-1201":"Z1wPgxsx4GI","wireless-network-technologies-220-1201":"aTuaEk5hnAs",
+"internet-connection-types-220-1201":"iN2QnGFl06E","network-types-220-1201":"PBEXIMeqRNY","network-tools-220-1201":"CHQQgjtrhYU",
+"laptop-hardware-220-1201":"zODZ0i-Iark","display-types-220-1201":"xOyialyd4JU","display-attributes-220-1201":"fmrWo8swzyU",
+"connecting-mobile-devices-220-1201":"Iis2-_89YvQ","mobile-device-accessories-220-1201":"14iM8lLBS0c","mobile-device-networks-220-1201":"1LADZLBV3vo",
+"mobile-device-management-220-1201":"NhGi9M4JP7g","cloud-models-220-1201":"KZxAY5ssUxc","cloud-characteristics-220-1201":"XzNnFbY0dMQ",
+"virtualization-concepts-220-1201":"xXOIdDWUNGU","virtualization-services-220-1201":"wPB_C7hOY-8","troubleshooting-hardware-220-1201":"HgeURynWn_w",
+"troubleshooting-storage-devices-220-1201":"aVIuyHCNPCE","troubleshooting-display-issues-220-1201":"KXZu72i1eX8","troubleshooting-mobile-devices-220-1201":"huQwiY4kiko",
+"troubleshooting-printers-220-1201":"_BhO_nYod0o","troubleshooting-networks-220-1201":"VBDS_kOHhVk"
+};
+function V(slug,title,time,base){const id=YT[slug];const href=id?("https://www.youtube.com/watch?v="+id):((base||PM)+slug+"/");return `<a href="${href}" target="_blank" rel="noopener">${title} <span class="rt">${time}</span></a>`;}
+const SEP=' <span class="sep">·</span> ';
+
+const WEEKS = [
+  {n:"1",cls:"",t:"Hardware Part 1",s:"Cables · RAM · Storage",sessions:[
+    {t:"Session 1 — Cables & connectors",
+     w:[V('peripheral-cables-220-1201','Peripheral Cables','8:59'),V('video-cables-220-1201','Video Cables','7:03'),V('storage-cables-220-1201','Storage Cables','4:10'),V('copper-connectors-220-1201','Copper Connectors','8:33'),V('optical-fiber-220-1201','Optical Fiber','4:14'),V('fiber-connectors-220-1201','Fiber Connectors','2:49'),V('network-cables-220-1201','Network Cables','12:14'),V('568a-and-568b-colors-220-1201','568A & 568B Colors','5:41'),V('adapters-and-converters-220-1201','Adapters & Converters','4:05')].join(SEP),
+     b:`<p style="color:var(--dim);font-size:13px;margin-top:0">↑ Biggest video set of the course — split it over two sittings if needed.</p><p><span class="lbl learn">Learn</span>USB versions & speeds, USB-C, Thunderbolt, Lightning. Video: HDMI, DisplayPort, DVI, VGA. Storage: SATA/eSATA, M.2. Network: Cat 5e/6/6a, fiber single vs multimode, RJ45/RJ11, LC/SC.</p><p><span class="lbl do">Do</span>Look at the back of your own PC. Name every connector out loud before checking. Inside the case, tell a SATA cable from a power cable.</p><p><span class="lbl prove">Prove it</span>Max speed of USB 3.2 Gen 2? Which video connector carries audio? SATA vs M.2 — and is every M.2 drive NVMe?</p>`},
+    {t:"Session 2 — RAM",
+     w:[V('an-overview-of-memory-220-1201','An Overview of Memory','8:38'),V('memory-technologies-220-1201','Memory Technologies','8:44')].join(SEP),
+     b:`<p><span class="lbl learn">Learn</span>DDR3/4/5 (keyed so they don't fit wrong slots), DIMM vs SO-DIMM, single/dual/multi-channel, parity vs ECC.</p><p><span class="lbl do">Do</span>On dutchser: <code>free -h</code> and <code>sudo dmidecode --type memory</code>. Read off type, speed, slots used/free.</p><p><span class="lbl prove">Prove it</span>Why won't a DDR4 stick fit a DDR5 slot? Where's SO-DIMM used? What does dual-channel buy you?</p>`},
+    {t:"Session 3 — Storage devices",
+     w:[V('storage-devices-220-1201','Storage Devices','14:54'),V('raid-220-1201','RAID','8:08')].join(SEP),
+     b:`<p><span class="lbl learn">Learn</span>HDD (RPM), SSD (SATA vs NVMe/M.2/PCIe), SAS, mSATA, flash, optical. RAID 0 (stripe), 1 (mirror), 5 (stripe+parity), 6, 10 — what each protects against.</p><p><span class="lbl do">Do</span>On dutchser: <code>lsblk</code>, <code>df -h</code>. Map every disk. <code>cat /sys/block/sda/queue/rotational</code> (0 = SSD).</p><p><span class="lbl prove">Prove it</span>RAID 5 — min drives, how many can fail? Tradeoff of RAID 0? Why is NVMe faster than a SATA SSD?</p>`},
+    {t:"Session 4 — Week 1 recall + gaps",
+     b:`<p>No new video. Cold-recall all three "Prove it" sets. Re-watch anything shaky. 15 hardware practice questions — log every miss.</p>`}
+  ]},
+  {n:"2",cls:"",t:"Hardware Part 2",s:"Boards · CPUs · Power · Printers",sessions:[
+    {t:"Session 1 — Motherboards & BIOS/UEFI",
+     w:[V('motherboard-form-factors-220-1201','Motherboard Form Factors','6:18'),V('motherboard-expansion-slots-220-1201','Expansion Slots','7:14'),V('motherboard-connections-220-1201','Motherboard Connections','5:45'),V('motherboard-compatibility-220-1201','Motherboard Compatibility','3:29'),V('the-bios-220-1201','The BIOS','4:42'),V('bios-settings-220-1201','BIOS Settings','19:29'),V('hsm-and-tpm-220-1201','HSM & TPM','7:47')].join(SEP),
+     b:`<p><span class="lbl learn">Learn</span>Form factors (ATX, mATX, ITX), PCI/PCIe slots, header pins, BIOS vs UEFI, boot options, Secure Boot, TPM/HSM.</p><p><span class="lbl do">Do</span>Boot your Windows PC into UEFI/BIOS (Del or F2). Find boot order, TPM/Secure Boot, the clock. Change nothing — just navigate.</p><p><span class="lbl prove">Prove it</span>What does the CMOS battery do + symptom of a dead one? PCIe x16 vs x1? What's TPM for?</p>`},
+    {t:"Session 2 — CPUs & expansion cards",
+     w:[V('cpu-features-220-1201','CPU Features','5:13'),V('expansion-cards-220-1201','Expansion Cards','6:17')].join(SEP),
+     b:`<p><span class="lbl learn">Learn</span>32 vs 64-bit, ARM vs x86, cores as a measure of power. Expansion cards: sound, video, capture, NIC, driver best practices.</p><p><span class="lbl do">Do</span>dutchser: <code>lscpu</code>. Mac: <code>sysctl -n machdep.cpu.brand_string</code> — note it's ARM, not x86.</p><p><span class="lbl prove">Prove it</span>Why does the Mac run a different instruction set than dutchser? What's a NIC? When would you add a video adapter?</p>`},
+    {t:"Session 3 — Power & cooling",
+     w:[V('computer-power-220-1201','Computer Power','15:31'),V('cooling-220-1201','Cooling','6:37')].join(SEP),
+     b:`<p><span class="lbl learn">Learn</span>PSU wattage & specs, redundant supplies, efficiency ratings. Cooling: fans, passive, heat sinks, thermal paste/pads, liquid.</p><p><span class="lbl do">Do</span>Look inside your case. Identify PSU connectors to the board, GPU, drives. Find the CPU cooler — air or liquid?</p><p><span class="lbl prove">Prove it</span>Symptom of an undersized PSU? What does an efficiency rating tell you? What's thermal paste for?</p>`},
+    {t:"Session 4 — Printers & multifunction devices",
+     w:[V('multifunction-devices-220-1201','Multifunction Devices','14:25'),V('laser-printer-maintenance-220-1201','Laser Printer Maintenance','7:30'),V('inkjet-printers-220-1201','Inkjet Printers','3:29'),V('inkjet-printer-maintenance-220-1201','Inkjet Maintenance','3:54'),V('thermal-printers-220-1201','Thermal Printers','3:39'),V('thermal-printer-maintenance-220-1201','Thermal Maintenance','4:16'),V('impact-printers-220-1201','Impact Printers','6:19'),V('impact-printer-maintenance-220-1201','Impact Maintenance','3:11')].join(SEP),
+     b:`<p><span class="lbl learn">Learn</span>Laser imaging process & maintenance, inkjet, thermal, impact. Setup, print languages, secure printing, scanning. The 7 laser steps are a classic exam favorite — drill them.</p><p><span class="lbl do">Do</span>List the 7 laser steps in order until automatic (processing, charging, exposing, developing, transferring, fusing, cleaning).</p><p><span class="lbl prove">Prove it</span>List the 7 laser steps. Maintenance for a thermal printer? When do you still use an impact printer?</p>`},
+    {milestone:true,t:"Milestone — 25-question Hardware-only quiz (Hardware = 25% of the exam)"}
+  ]},
+  {n:"3",cls:"",t:"Networking Part 1",s:"Protocols · Addressing · DNS/DHCP",sessions:[
+    {t:"Session 1 — Ports & protocols",
+     w:[V('introduction-to-ip-220-1201','Introduction to IP','19:04'),V('common-ports-220-1201','Common Ports','12:52',PM2)].join(SEP),
+     b:`<p><span class="lbl learn">Learn</span>TCP vs UDP and how IP/TCP/UDP/ports work together. Memorize: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, HTTPS 443, POP3 110, IMAP 143, SMB 445, LDAP 389, RDP 3389.</p><p><span class="lbl do">Do</span>dutchser: <code>sudo ss -tlnp</code>. Find Pi-hole on 53, web on 80/443, SSH on 22. The table stops being memorization when you see your own services on those ports.</p><p><span class="lbl prove">Prove it</span>Port 53 — service, TCP or UDP? Your RDP port? TCP vs UDP and when to use each?</p>`},
+    {t:"Session 2 — IP addressing",
+     w:[V('ipv4-and-ipv6-220-1201','IPv4 and IPv6','8:45'),V('assigning-ip-addresses-220-1201','Assigning IP Addresses','8:26')].join(SEP),
+     b:`<p><span class="lbl learn">Learn</span>IPv4 structure, public vs private ranges (10.x, 172.16–31.x, 192.168.x), IPv6 basics, static vs dynamic, and APIPA (169.254.x — what it means when you see it).</p><p><span class="lbl do">Do</span>dutchser is 10.0.0.13 (private); Tailscale = 100.81.55.113. <code>ipconfig /all</code> on PC, <code>ip a</code> on dutchser. Re-derive /26 = 255.255.255.192 cold.</p><p><span class="lbl prove">Prove it</span>Machine shows 169.254.10.5 — what failed? Is 172.20.5.5 public or private? CIDR /24 as a mask?</p>`},
+    {t:"Session 3 — DNS & DHCP",
+     w:[V('dns-configuration-220-1201','DNS Configuration','18:18'),V('dhcp-220-1201','DHCP','10:46')].join(SEP),
+     b:`<p><span class="lbl learn">Learn</span>DNS records (A, AAAA, CNAME, MX, TXT), resolution process. DHCP process, scopes, pools, reservations.</p><p><span class="lbl do">Do</span>Pi-hole IS your DNS server. <code>nslookup blackboard.stevenson.edu</code> — explain the CNAME→AWS chain you've seen. Describe how a device gets an IP via DHCP on your LAN.</p><p><span class="lbl prove">Prove it</span>Which record is an alias? Walk the DHCP process. What's Pi-hole doing to ad domains, in DNS terms?</p>`},
+    {t:"Session 4 — Week 3 recall + gaps",
+     b:`<p>No new video. Cold-recall all three sets. Write the port table from memory. 15 networking questions, log misses.</p>`}
+  ]},
+  {n:"4",cls:"",t:"Networking Part 2",s:"Devices · Wireless · SOHO · Tools",sessions:[
+    {t:"Session 1 — Network devices & services",
+     w:[V('network-devices-220-1201','Network Devices','18:01'),V('network-services-220-1201','Network Services','17:03'),V('vlans-and-vpns-220-1201','VLANs and VPNs','7:32')].join(SEP),
+     b:`<p><span class="lbl learn">Learn</span>Routers, managed/unmanaged switches, APs, firewalls, PoE, modems, ONTs, NICs. Server roles (DNS, DHCP, web, mail, proxy, load balancer), IoT, SCADA. VLANs & VPNs for segmentation/remote access.</p><p><span class="lbl do">Do</span>Map your home network on paper: modem→router→dutchser/PC/devices. Where's DHCP? DNS (Pi-hole)? The gateway? Tailscale = a VPN — say what kind.</p><p><span class="lbl prove">Prove it</span>Switch vs router — real difference? What's PoE for? Where does a firewall sit relative to LAN and internet?</p>`},
+    {t:"Session 2 — Wireless",
+     w:V('wireless-network-technologies-220-1201','Wireless Network Technologies','7:16'),
+     b:`<p><span class="lbl learn">Learn</span>802.11 frequencies (2.4/5/6 GHz) & channels, Bluetooth, RFID, NFC. (Encryption WEP→WPA2→WPA3 lives in Core 2, but know the names.)</p><p><span class="lbl do">Do</span>Router admin / phone Wi-Fi details: what band and standard are you on? Why does 2.4GHz reach farther but run slower?</p><p><span class="lbl prove">Prove it</span>2.4 vs 5 GHz — faster? farther? why? What's NFC used for? What's RFID?</p>`},
+    {t:"Session 3 — Connection & network types",
+     w:[V('internet-connection-types-220-1201','Internet Connection Types','7:33'),V('network-types-220-1201','Network Types','4:46')].join(SEP),
+     b:`<p><span class="lbl learn">Learn</span>Internet: satellite, fiber, cable, DSL, cellular, WISP. Network types: LAN, WAN, PAN, SAN, WLAN.</p><p><span class="lbl do">Do</span>Identify your home internet type + speed (pull a recent Speedtest Tracker result, tie the number to the connection type).</p><p><span class="lbl prove">Prove it</span>Fiber vs cable vs DSL by speed? What's a PAN? What's a SAN?</p>`},
+    {t:"Session 4 — Networking tools + Week 4 recall",
+     w:V('network-tools-220-1201','Network Tools','11:48'),
+     b:`<p><span class="lbl learn">Learn</span>Crimpers, cable testers, tone generators (toner probe), punch-down tools, loopback plugs, Wi-Fi analyzers, network taps.</p><p><span class="lbl do">Do</span>Match each tool to the problem it solves. Then cold-recall Weeks 3–4.</p><p><span class="lbl prove">Prove it</span>Which tool finds one cable in a bundle of 50? Which verifies a cable's wiring? What's a loopback plug for?</p>`},
+    {milestone:true,t:"Milestone — 25-question Networking quiz (Networking = 23%, second biggest)"}
+  ]},
+  {n:"5",cls:"",t:"Mobile Devices + Virtualization & Cloud",s:"13% + 11% · two smaller domains",sessions:[
+    {t:"Session 1 — Laptop hardware & displays",
+     w:[V('laptop-hardware-220-1201','Laptop Hardware','16:42'),V('display-types-220-1201','Display Types','9:13'),V('display-attributes-220-1201','Display Attributes','12:01')].join(SEP),
+     b:`<p><span class="lbl learn">Learn</span>Laptop battery/keyboard/storage/NFC/cameras. Displays: LCD vs OLED vs Mini LED, touchscreens, digitizers, inverters; pixel density, refresh, resolution, color gamut.</p><p><span class="lbl do">Do</span>Think through your MacBook's components (don't open it — Jamf-managed). Name what's user-replaceable vs soldered on a typical laptop.</p><p><span class="lbl prove">Prove it</span>Screen dark but image faintly visible — which component? OLED vs LCD? What's a digitizer?</p>`},
+    {t:"Session 2 — Mobile connectivity & management",
+     w:[V('connecting-mobile-devices-220-1201','Connecting Mobile Devices','6:08'),V('mobile-device-accessories-220-1201','Mobile Device Accessories','7:18'),V('mobile-device-networks-220-1201','Mobile Device Networks','10:14'),V('mobile-device-management-220-1201','Mobile Device Management','8:31')].join(SEP),
+     b:`<p><span class="lbl learn">Learn</span>USB/Lightning/NFC/Bluetooth/hotspot/tethering, accessories, cellular (3G/4G/5G), SIMs, GPS, and MDM (BYOD vs COPE, app management, sync).</p><p><span class="lbl do">Do</span>Your Jamf Mac IS MDM in real life — articulate what MDM lets an org do (push config, restrict, wipe). Tie the term to your actual machine.</p><p><span class="lbl prove">Prove it</span>What does MDM let an admin do that you've seen on the Jamf Mac? BYOD vs COPE? Hotspot vs tethering?</p>`},
+    {t:"Session 3 — Cloud computing",
+     w:[V('cloud-models-220-1201','Cloud Models','9:48'),V('cloud-characteristics-220-1201','Cloud Characteristics','6:50')].join(SEP),
+     b:`<p><span class="lbl learn">Learn</span>Public vs private cloud, IaaS / PaaS / SaaS. Characteristics: metered usage, elasticity, availability, file sync, multitenancy.</p><p><span class="lbl do">Do</span>Moltbox (DigitalOcean droplet) = IaaS. Classify it. Microsoft 365 from your helpdesk world = SaaS. Name one PaaS.</p><p><span class="lbl prove">Prove it</span>Your droplet — IaaS, PaaS, or SaaS, and why? What's "elasticity"? What's multitenancy?</p>`},
+    {t:"Session 4 — Virtualization + Week 5 recall",
+     w:[V('virtualization-concepts-220-1201','Virtualization Concepts','5:45'),V('virtualization-services-220-1201','Virtualization Services','11:23')].join(SEP),
+     b:`<p><span class="lbl learn">Learn</span>Purpose of VMs, sandboxing, hypervisors (Type 1 bare-metal vs Type 2 hosted), CPU/network requirements, VDI, containerization.</p><p><span class="lbl do">Do</span>Containers (your Docker stack) ≠ full VMs — shared kernel vs full OS. Say the difference out loud. Then cold-recall the week.</p><p><span class="lbl prove">Prove it</span>Type 1 vs Type 2 — example of each? Container vs VM? What's VDI?</p>`}
+  ]},
+  {n:"6",cls:"cap",t:"Hardware & Network Troubleshooting",s:"28% — the capstone · ties everything together",sessions:[
+    {t:"Session 1 — Troubleshooting hardware",
+     w:V('troubleshooting-hardware-220-1201','Troubleshooting Hardware','25:15'),
+     b:`<p><span class="lbl learn">Learn</span>The 6-step method (Identify → Theory → Test → Plan → Implement & verify → Document). POST, BSoD, proprietary errors, blank screens, no power, sluggishness, overheating.</p><p><span class="lbl do">Do</span>Take a real fix you did (the Watchtower/Pi-hole cascade). Walk it through the 6 steps — you did this instinctively; now name each.</p><p><span class="lbl prove">Prove it</span>List the 6 steps. Powers on, fans spin, no display/POST — first suspects? Random shutdowns under load = which two things?</p>`},
+    {t:"Session 2 — Troubleshooting storage & displays",
+     w:[V('troubleshooting-storage-devices-220-1201','Troubleshooting Storage','17:04'),V('troubleshooting-display-issues-220-1201','Troubleshooting Displays','18:52')].join(SEP),
+     b:`<p><span class="lbl learn">Learn</span>Storage: grinding/clicking, drive not recognized, data loss/corruption, RAID issues, S.M.A.R.T., IOPS. Displays: input source, projector bulbs, fuzzy, burn-in, dead pixels, flashing.</p><p><span class="lbl do">Do</span>dutchser: <code>smartctl -a /dev/sda</code> (install smartmontools). Read a real drive's SMART health; know what a failing one looks like.</p><p><span class="lbl prove">Prove it</span>Clicking drive — HDD or SSD, what's happening? RAID 5 "degraded" — what's it mean for your data? Dim-but-visible image — component?</p>`},
+    {t:"Session 3 — Troubleshooting mobile & printers",
+     w:[V('troubleshooting-mobile-devices-220-1201','Troubleshooting Mobile Devices','17:52'),V('troubleshooting-printers-220-1201','Troubleshooting Printers','11:54')].join(SEP),
+     b:`<p><span class="lbl learn">Learn</span>Mobile: battery, broken/charging, liquid damage, overheating, digitizer, cursor drift. Printers: bad/garbled output, jams, stuck queues, grinding, finishing, orientation.</p><p><span class="lbl do">Do</span>On your Windows PC, open Services → Print Spooler → know how to restart it (classic stuck-queue fix, and a real helpdesk move).</p><p><span class="lbl prove">Prove it</span>Laser repeating ghost images down the page — what's failing? Stuck print queue — restart what? Phone hot + draining — causes?</p>`},
+    {t:"Session 4 — Troubleshooting networks + Week 6 recall",
+     w:V('troubleshooting-networks-220-1201','Troubleshooting Networks','15:14'),
+     b:`<p><span class="lbl learn">Learn</span>Lack of connectivity, intermittent wireless, jitter, poor VoIP, port flapping, high latency, limited connectivity (APIPA!). Toolkit: <code>ping</code>, <code>ipconfig</code>/<code>ip a</code>, <code>nslookup</code>, <code>tracert</code>, <code>ss</code>.</p><p><span class="lbl do">Do</span>Run the ping triangulation: <code>ping 127.0.0.1</code> → gateway → <code>8.8.8.8</code> → a domain. Say what a failure at each stage means.</p><p><span class="lbl prove">Prove it</span>PC has a 169.254 address, no internet — diagnose. Ping by IP works, by name fails — what's broken? What does each ping stage rule out?</p>`},
+    {milestone:true,t:"Milestone — 25-question Troubleshooting quiz (28% — single biggest domain)"}
+  ]},
+  {n:"7",cls:"final",t:"Practice Exams + Fix Weak Spots",s:"No new material · prove you're ready",sessions:[
+    {t:"Session 1 — Full practice exam #1 (timed)",
+     b:`<p>90 questions, 90 minutes, no notes, no pausing — simulate the real thing. Score it. Don't panic at the number; the point is the <strong>miss log</strong>. Write down every wrong answer + its domain. That list is your week's curriculum.</p><p style="color:var(--dim);font-size:13px">Free question reps: Professor Messer's daily <a href="https://www.professormesser.com/category/free-a-plus-training/220-1201/220-1201-pop-quizzes/" target="_blank" rel="noopener">220-1201 Pop Quizzes</a> and his <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-study-group/220-1201-a-plus-study-group-replay/" target="_blank" rel="noopener">Study Group replays</a>. Full practice exams are in his paid bundle.</p>`},
+    {t:"Session 2 — Remediate batch 1",
+     b:`<p>Top half of the miss list. For each: go back to that week's session, re-watch the video, re-do the "Prove it." Understand <em>why</em> the right answer is right and yours was wrong — don't just re-read it.</p>`},
+    {t:"Session 3 — Remediate batch 2 + PBQ practice",
+     b:`<p>Finish the miss list. Then 3–5 performance-based questions (drag-and-drop, sims) — they trip people up because they aren't multiple choice. Get used to the format.</p>`},
+    {t:"Session 4 — Full practice exam #2 (timed)",
+     b:`<p>Second timed exam, different set. Target ~80%+ (practice banks run harder than the real thing). There? You're ready. Not there? You have a precise list, and we decide together: sit it, or push a week.</p>`}
+  ]}
+];
+
+const GATE = [
+  "Write the common port table from memory",
+  "List the 6 troubleshooting steps and the 7 laser printing steps cold",
+  "Diagnose an APIPA (169.254.x) address on sight",
+  "Hardware, Networking & Troubleshooting practice quizzes consistently 80%+",
+  "Two full timed practice exams above ~80%"
+];
+
+/* storage: safe in sandbox + persists as a downloaded local file */
+const KEY='aplus_core1_v2';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));document.getElementById('saveState').textContent='progress saves automatically in this browser';}catch(e){document.getElementById('saveState').textContent='(open the downloaded file in Chrome to save progress between sessions)';}}
+let state=load();
+
+const course=document.getElementById('course');
+let total=0;
+WEEKS.forEach((w,wi)=>{
+  const wEl=document.createElement('div');wEl.className='week '+w.cls;wEl.dataset.week=wi;
+  let sessHtml='';
+  w.sessions.forEach((s,si)=>{
+    const id='w'+wi+'s'+si;total++;
+    if(s.milestone){
+      sessHtml+=`<div class="milestone"><label><input type="checkbox" data-id="${id}"><span class="sess-title">${s.t}</span></label></div>`;
+    }else{
+      let body=s.b||'';
+      if(s.w){body=`<p class="watch"><span class="lbl watch">Watch</span>${s.w}</p>`+body;}
+      const noteVal=(state['note_'+id]||'');
+      const hasNote=noteVal.trim()!=='';
+      const notesHtml=`<div class="sess-notes${hasNote?' notes-open':''}"><button class="notes-toggle${hasNote?' has-notes':''}" onclick="toggleNote(this)"><span class="icon">${hasNote?'✎':'+'}</span><span class="lbl-text">${hasNote?'notes':'add note'}</span></button><textarea class="notes-textarea" data-id="${id}" placeholder="Recall after this session, things to drill, questions for next time...">${noteVal.replace(/</g,'&lt;')}</textarea><div class="notes-save-hint" data-hint="${id}"></div></div>`;
+      sessHtml+=`<div class="sess"><div class="sess-head"><label><input type="checkbox" data-id="${id}"><span class="sess-title">${s.t}</span></label></div><div class="sess-body">${body}${notesHtml}</div></div>`;
+    }
+  });
+  wEl.innerHTML=`<div class="week-head" onclick="toggleWeek(${wi})">
+      <div class="wnum">${w.n}</div>
+      <div class="week-titles"><div class="wt">${w.t}</div><div class="ws">${w.s}</div></div>
+      <span class="wcount" id="wc${wi}">0/${w.sessions.length}</span>
+      <span class="chev">▶</span>
+    </div><div class="week-body">${sessHtml}</div>`;
+  course.appendChild(wEl);
+});
+const gate=document.getElementById('gate');
+GATE.forEach((g,gi)=>{
+  const id='gate'+gi;total++;
+  const d=document.createElement('div');d.className='sess-head';
+  d.innerHTML=`<label><input type="checkbox" data-id="${id}"><span class="sess-title" style="font-weight:500;font-family:var(--body);font-size:14.5px">${g}</span></label>`;
+  gate.appendChild(d);
+});
+
+const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+boxes.forEach(b=>{
+  if(state[b.dataset.id])b.checked=true;
+  b.addEventListener('change',()=>{state[b.dataset.id]=b.checked;save(state);update();});
+});
+
+/* notes wiring */
+function toggleNote(btn){
+  const wrap=btn.closest('.sess-notes');
+  wrap.classList.toggle('notes-open');
+  if(wrap.classList.contains('notes-open')){
+    wrap.querySelector('textarea').focus();
+  }
+}
+document.querySelectorAll('.notes-textarea').forEach(ta=>{
+  let timer;
+  const id=ta.dataset.id;
+  const hint=document.querySelector('[data-hint="'+id+'"]');
+  const btn=ta.closest('.sess-notes').querySelector('.notes-toggle');
+  function commit(){
+    state['note_'+id]=ta.value;
+    save(state);
+    const hasNote=ta.value.trim()!=='';
+    btn.classList.toggle('has-notes',hasNote);
+    btn.querySelector('.icon').textContent=hasNote?'✎':'+';
+    btn.querySelector('.lbl-text').textContent=hasNote?'notes':'add note';
+    hint.textContent='saved';hint.classList.add('show');
+    setTimeout(()=>hint.classList.remove('show'),1200);
+  }
+  ta.addEventListener('input',()=>{
+    clearTimeout(timer);
+    hint.textContent='saving...';hint.classList.add('show');
+    timer=setTimeout(commit,600);
+  });
+  ta.addEventListener('blur',()=>{clearTimeout(timer);commit();});
+});
+
+function exportNotes(){
+  let md='# A+ Core 1 — Study Notes\n\n';
+  md+='_Exported '+new Date().toLocaleString()+'_\n\n';
+  let any=false;
+  WEEKS.forEach((w,wi)=>{
+    let block='## Week '+w.n+': '+w.t+'\n\n';
+    let hasWeek=false;
+    w.sessions.forEach((s,si)=>{
+      if(s.milestone)return;
+      const note=(state['note_w'+wi+'s'+si]||'').trim();
+      if(note){
+        block+='### '+s.t+'\n\n'+note+'\n\n';
+        hasWeek=true;any=true;
+      }
+    });
+    if(hasWeek)md+=block;
+  });
+  if(!any)md+='_No notes saved yet._\n';
+  const blob=new Blob([md],{type:'text/markdown'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='aplus-notes-'+new Date().toISOString().slice(0,10)+'.md';
+  document.body.appendChild(a);a.click();a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function update(){
+  let done=0;boxes.forEach(b=>{if(b.checked)done++;});
+  const pct=Math.round(done/total*100);
+  document.getElementById('pct').textContent=pct;
+  document.getElementById('frac').textContent=done+'/'+total;
+  document.getElementById('barFill').style.width=pct+'%';
+  WEEKS.forEach((w,wi)=>{
+    let d=0;for(let si=0;si<w.sessions.length;si++){if(state['w'+wi+'s'+si])d++;}
+    const wc=document.getElementById('wc'+wi);
+    wc.textContent=d+'/'+w.sessions.length;wc.classList.toggle('done',d===w.sessions.length);
+  });
+}
+
+const ed=document.getElementById('examDate');
+if(state.examDate){ed.textContent=state.examDate;}
+ed.addEventListener('blur',()=>{state.examDate=ed.textContent.trim();save(state);});
+ed.addEventListener('focus',()=>{if(ed.textContent.startsWith('▸'))ed.textContent='';});
+
+function toggleWeek(i){document.querySelector('.week[data-week="'+i+'"]').classList.toggle('open');}
+function toggleAll(open){document.querySelectorAll('.week').forEach(w=>w.classList.toggle('open',open));}
+function jumpCurrent(){
+  for(let wi=0;wi<WEEKS.length;wi++){
+    let d=0;for(let si=0;si<WEEKS[wi].sessions.length;si++){if(state['w'+wi+'s'+si])d++;}
+    if(d<WEEKS[wi].sessions.length){
+      toggleAll(false);
+      const el=document.querySelector('.week[data-week="'+wi+'"]');
+      el.classList.add('open');el.scrollIntoView({behavior:'smooth',block:'start'});return;
+    }
+  }
+  document.getElementById('gate').scrollIntoView({behavior:'smooth'});
+}
+function resetAll(){
+  if(!confirm('Reset all progress? This clears every checkbox AND all saved notes.'))return;
+  state={};save(state);
+  boxes.forEach(b=>b.checked=false);
+  document.querySelectorAll('.notes-textarea').forEach(ta=>{ta.value='';});
+  document.querySelectorAll('.notes-toggle').forEach(btn=>{
+    btn.classList.remove('has-notes');
+    btn.querySelector('.icon').textContent='+';
+    btn.querySelector('.lbl-text').textContent='add note';
+  });
+  document.querySelectorAll('.sess-notes').forEach(w=>w.classList.remove('notes-open'));
+  ed.textContent='▸ click to set (book the wk of Jul 20)';update();
+}
+
+document.querySelector('.week[data-week="0"]').classList.add('open');
+update();
+</script>
+</body>
+</html>
